@@ -1,0 +1,16 @@
+# Secrets
+terraform.env
+*.tfvars
+*.tfvars.json
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Terraform working directory
+.terraform/
+.terraform.lock.hcl.backup
+
+# Logs
+*.log
+crash.log

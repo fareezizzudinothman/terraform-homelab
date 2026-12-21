@@ -1,0 +1,33 @@
+#cloud-config
+hostname: ${hostname}
+fqdn: ${hostname}
+manage_etc_hosts: true
+timezone: ${timezone}
+
+users:
+  - name: ${username}
+    groups: [adm, sudo]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: false
+    passwd: '${password_hash}'
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+disable_root: true
+ssh_pwauth: true
+
+package_update: true
+packages:
+  - curl
+  - qemu-guest-agent
+
+write_files:
+  - path: /root/userdata.sh
+    owner: root:root
+    permissions: "0700"
+    encoding: b64
+    content: ${userdata_b64}
+
+runcmd:
+  - [bash, /root/userdata.sh]
