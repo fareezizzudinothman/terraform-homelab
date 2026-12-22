@@ -1,5 +1,6 @@
 # Secrets
 terraform.env
+terraform_tailscale.env
 *.tfvars
 *.tfvars.json
 
