@@ -7,5 +7,10 @@ provider "proxmox" {
   ssh {
     agent    = true
     username = var.proxmox_ssh_username
+
+    node { # <-- add these 4 lines
+      name    = var.proxmox_node
+      address = "100.71.159.108"
+    }
   }
 }
