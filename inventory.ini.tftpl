@@ -1,0 +1,12 @@
+%{ for name, vm in vms ~}
+[${name}]
+${vm.hostname} ansible_host=${vm.ip}
+
+%{ endfor ~}
+[linux_servers:children]
+%{ for name, vm in vms ~}
+${name}
+%{ endfor }
+[all:vars]
+ansible_user=${ansible_user}
+ansible_python_interpreter=/usr/bin/python3

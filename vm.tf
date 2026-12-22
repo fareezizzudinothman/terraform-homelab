@@ -99,4 +99,8 @@ resource "proxmox_virtual_environment_vm" "ubuntu" {
   vga {
     type = "std"
   }
+
+  lifecycle {
+    ignore_changes = [initialization[0].user_data_file_id]
+  }
 }
